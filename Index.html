@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Mando Personal</title>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body>
+    <!-- Animated Grid Background -->
+    <div class="grid-bg"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span> MODO <span id="theme-text">OSCURO</span>
+    </button>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-item">
+            <span class="status-label">SISTEMA:</span>
+            <span class="status-value" id="systemStatus">OPERACIONAL</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">TAREAS:</span>
+            <span class="status-value" id="taskCount">0/0</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">PRODUCTIVIDAD:</span>
+            <span class="status-value" id="productivityLevel">0%</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>CENTRO DE MANDO </h1>
+            <p class="subtitle">SISTEMA DE CONTROL PERSONAL v2.0</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Clock Widget -->
+            <div class="widget widget-clock">
+                <div class="widget-header">
+                    <h2 class="widget-title">⏰ RELOJ</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div class="clock-display">
+                    <div class="time" id="time">00:00:00</div>
+                    <div class="date" id="date">Cargando...</div>
+                </div>
+            </div>
+
+            <!-- Tasks Widget -->
+            <div class="widget widget-tasks" style="grid-column: span 2;">
+                <div class="widget-header">
+                    <h2 class="widget-title">✅ TAREAS</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div class="task-input-container">
+                    <input type="text" id="taskInput" class="task-input" placeholder="¿Qué necesitas hacer hoy?"
+                        onkeypress="handleTaskKeyPress(event)">
+                    <button class="add-task-btn" onclick="addTask()">+ AÑADIR</button>
+                </div>
+                <ul class="tasks-list" id="tasksList"></ul>
+            </div>
+
+            <!-- Weather Widget -->
+            <div class="widget widget-weather">
+                <div class="widget-header">
+                    <h2 class="widget-title">🌤️ CLIMA</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div id="weatherContent">
+                    <div class="loading">Cargando clima...</div>
+                </div>
+            </div>
+
+            <!-- Pomodoro Timer Widget -->
+            <div class="widget widget-pomodoro">
+                <div class="widget-header">
+                    <h2 class="widget-title">🍅 POMODORO</h2>
+                    <div class="widget-status" id="pomodoroStatus"></div>
+                </div>
+                <div class="pomodoro-display">
+                    <div class="pomodoro-timer" id="pomodoroTimer">25:00</div>
+                    <div class="pomodoro-mode" id="pomodoroMode">TRABAJO</div>
+                    <div class="pomodoro-controls">
+                        <button class="pomodoro-btn" onclick="startPomodoro()">INICIAR</button>
+                        <button class="pomodoro-btn secondary" onclick="resetPomodoro()">REINICIAR</button>
+                    </div>
+                    <div class="pomodoro-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Completados</div>
+                            <div class="stat-value" id="pomodorosCompleted">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Notes Widget -->
+            <div class="widget widget-notes">
+                <div class="widget-header">
+                    <h2 class="widget-title">📝 NOTAS</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div class="notes-container">
+                    <textarea id="quickNotes" class="notes-textarea" placeholder="Escribe tus notas aquí..."></textarea>
+                    <div class="notes-footer">
+                        <span class="char-count" id="charCount">0 caracteres</span>
+                        <button class="save-notes-btn" onclick="saveNotes()">💾 GUARDAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links Widget -->
+            <div class="widget widget-links">
+                <div class="widget-header">
+                    <h2 class="widget-title">🔗 ACCESOS RÁPIDOS</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div class="link-input-container">
+                    <input type="text" id="linkName" class="link-input" placeholder="Nombre">
+                    <input type="url" id="linkUrl" class="link-input" placeholder="https://...">
+                    <button class="add-link-btn" onclick="addLink()">+</button>
+                </div>
+                <div class="links-grid" id="linksGrid"></div>
+            </div>
+
+            <!-- Calculator Widget -->
+            <div class="widget widget-calculator">
+                <div class="widget-header">
+                    <h2 class="widget-title">🔢 CALCULADORA</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div class="calculator">
+                    <input type="text" id="calcDisplay" class="calc-display" readonly placeholder="0">
+                    <div class="calc-buttons">
+                        <button class="calc-btn operator" onclick="clearCalc()">C</button>
+                        <button class="calc-btn operator" onclick="appendToCalc('/')">/</button>
+                        <button class="calc-btn operator" onclick="appendToCalc('*')">×</button>
+                        <button class="calc-btn operator" onclick="backspace()">←</button>
+
+                        <button class="calc-btn" onclick="appendToCalc('7')">7</button>
+                        <button class="calc-btn" onclick="appendToCalc('8')">8</button>
+                        <button class="calc-btn" onclick="appendToCalc('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+
+                        <button class="calc-btn" onclick="appendToCalc('4')">4</button>
+                        <button class="calc-btn" onclick="appendToCalc('5')">5</button>
+                        <button class="calc-btn" onclick="appendToCalc('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+
+                        <button class="calc-btn" onclick="appendToCalc('1')">1</button>
+                        <button class="calc-btn" onclick="appendToCalc('2')">2</button>
+                        <button class="calc-btn" onclick="appendToCalc('3')">3</button>
+                        <button class="calc-btn equals" onclick="calculate()" style="grid-row: span 2;">=</button>
+
+                        <button class="calc-btn" onclick="appendToCalc('0')" style="grid-column: span 2;">0</button>
+                        <button class="calc-btn" onclick="appendToCalc('.')">.</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Widget -->
+            <div class="widget widget-stats" style="grid-column: span 2;">
+                <div class="widget-header">
+                    <h2 class="widget-title">📊 ESTADÍSTICAS</h2>
+                    <div class="widget-status online"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalTasksCompleted">0</div>
+                            <div class="stat-label">Tareas Completadas</div>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" id="tasksBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="currentStreak">0</div>
+                            <div class="stat-label">Días Consecutivos</div>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" id="streakBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalPomodoros">0</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Pomodoros Hoy</div>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill" id="pomodoroBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="productivityScore">0%</div>
+                                <div class="stat-label">Productividad</div>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill productivity" id="productivityBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+
+</html>
